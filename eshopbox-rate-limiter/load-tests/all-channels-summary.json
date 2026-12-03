@@ -1,0 +1,313 @@
+{
+  "options": {
+    "summaryTimeUnit": "",
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ]
+  },
+  "state": {
+    "testRunDurationMs": 5001.063,
+    "isStdOutTTY": true,
+    "isStdErrTTY": true
+  },
+  "metrics": {
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 7.046,
+        "p(90)": 0.014,
+        "p(95)": 0.028,
+        "avg": 0.016024940442849394,
+        "min": 0.002,
+        "med": 0.005
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.005422461548593935,
+        "min": 0,
+        "med": 0.002,
+        "max": 5.95,
+        "p(90)": 0.004,
+        "p(95)": 0.006
+      }
+    },
+    "shopify_unexpected": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 58297203,
+        "rate": 11656962.329808682
+      }
+    },
+    "shopify_accepted": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 40,
+        "rate": 7.998299561513222
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 60,
+        "min": 60,
+        "max": 60
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.005008174422817897,
+        "min": 0,
+        "med": 0.001,
+        "max": 3.847,
+        "p(90)": 0.001,
+        "p(95)": 0.002
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "flipkart_accepted": {
+      "contains": "default",
+      "values": {
+        "count": 50,
+        "rate": 9.997874451891528
+      },
+      "type": "counter"
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.6495668568850317,
+        "min": 0.070417,
+        "med": 0.575291,
+        "max": 11.250792,
+        "p(90)": 1.038417,
+        "p(95)": 1.2871997999999991
+      }
+    },
+    "flipkart_unexpected": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 3.6,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.00321584823634029,
+        "min": 0
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 455445
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 455445,
+        "fails": 0
+      }
+    },
+    "amazon_accepted": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 4.998937225945764,
+        "count": 25
+      }
+    },
+    "amazon_rejected": {
+      "values": {
+        "rate": 30309.556188354356,
+        "count": 151580
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "shopify_rejected": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 30383.940374276426,
+        "count": 151952
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0.955,
+        "p(95)": 1.158,
+        "avg": 0.5973520534861494,
+        "min": 0.054,
+        "med": 0.538,
+        "max": 7.915
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 91069.63859483473,
+        "count": 455445
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 90265670,
+        "rate": 18049296.71951743
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "rate": 91069.63859483473,
+        "count": 455445
+      },
+      "type": "counter"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 60,
+        "max": 60,
+        "value": 60
+      }
+    },
+    "amazon_unexpected": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "flipkart_rejected": {
+      "values": {
+        "count": 151798,
+        "rate": 30353.146920964602
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.5973520534861494,
+        "min": 0.054,
+        "med": 0.538,
+        "max": 7.915,
+        "p(90)": 0.955,
+        "p(95)": 1.158
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 1.113,
+        "avg": 0.5759046514946913,
+        "min": 0.046,
+        "med": 0.522,
+        "max": 7.269,
+        "p(90)": 0.928
+      }
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "path": "::shopify: status is 200 or 429",
+        "id": "68c5a59b184e3400f4329eb91f669d0d",
+        "passes": 151992,
+        "fails": 0,
+        "name": "shopify: status is 200 or 429"
+      },
+      {
+        "name": "flipkart: status is 200 or 429",
+        "path": "::flipkart: status is 200 or 429",
+        "id": "149599235c5d604cb0b400281f760bc4",
+        "passes": 151848,
+        "fails": 0
+      },
+      {
+        "path": "::amazon: status is 200 or 429",
+        "id": "50e8cca0d686dc5a5730f3ec96688718",
+        "passes": 151605,
+        "fails": 0,
+        "name": "amazon: status is 200 or 429"
+      }
+    ]
+  }
+}

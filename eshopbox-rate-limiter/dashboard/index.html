@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Load-test summary for the channel rate limiter">
+    <title>Rate Limiter | Load Test Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Rate limiter</p>
+          <h1>All-channel load test</h1>
+          <p class="subtitle">Recorded results from the k6 summary report</p>
+        </div>
+        <span class="report-badge">Summary report</span>
+      </header>
+
+      <p id="load-status" class="load-status" role="status" aria-live="polite">
+        Loading all-channel summary…
+      </p>
+
+      <section aria-labelledby="overview-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="overview-heading">Run overview</h2>
+          </div>
+        </div>
+        <div id="overview-grid" class="overview-grid"></div>
+      </section>
+
+      <section aria-labelledby="channels-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Per-channel results</p>
+            <h2 id="channels-heading">Channel summary</h2>
+          </div>
+          <p class="section-note">Accepted and rejected request totals from this run</p>
+        </div>
+        <div id="channel-grid" class="channel-grid"></div>
+      </section>
+
+      <footer>
+        Values are loaded from <code>load-tests/all-channels-summary.json</code>.
+        This page displays a saved test report; it does not stream live metrics.
+      </footer>
+    </main>
+  </body>
+</html>

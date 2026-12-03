@@ -1,0 +1,58 @@
+name: Deploy dashboard to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/deploy-dashboard.yml"
+      - "eshopbox-rate-limiter/dashboard/**"
+      - "eshopbox-rate-limiter/load-tests/all-channels-summary.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Validate dashboard and summary
+        run: |
+          test -s eshopbox-rate-limiter/dashboard/index.html
+          test -s eshopbox-rate-limiter/dashboard/app.js
+          test -s eshopbox-rate-limiter/dashboard/style.css
+          python -m json.tool eshopbox-rate-limiter/load-tests/all-channels-summary.json > /dev/null
+          node --check eshopbox-rate-limiter/dashboard/app.js
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site/load-tests
+          cp eshopbox-rate-limiter/dashboard/index.html _site/index.html
+          cp eshopbox-rate-limiter/dashboard/app.js _site/app.js
+          cp eshopbox-rate-limiter/dashboard/style.css _site/style.css
+          cp eshopbox-rate-limiter/load-tests/all-channels-summary.json _site/load-tests/all-channels-summary.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
