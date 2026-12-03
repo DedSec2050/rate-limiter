@@ -1,9 +1,15 @@
 # Rate Limiter
 
+[![Deploy dashboard to GitHub Pages](https://github.com/DedSec2050/rate-limiter/actions/workflows/deploy-dashboard.yml/badge.svg)](https://github.com/DedSec2050/rate-limiter/actions/workflows/deploy-dashboard.yml)
+
 A Java rate-limiter library and a small Spring Boot demo for controlling how
 often inventory-sync requests are accepted for external sales channels. The
 limiter is checked before a sync request is accepted; this demo illustrates
 the decision and does not make an actual external API call.
+
+| 📊 Dashboard | 🔒 Thread-safe | 🎯 Per-channel limits |
+| --- | --- | --- |
+| [View the deployed k6 summary](https://dedsec2050.github.io/rate-limiter/) | Synchronized fixed-window checks | Independent quota for each channel |
 
 ## What is included
 
@@ -24,33 +30,36 @@ The demo configures independent limits of 5 requests/second for `amazon`,
 ## Project structure
 
 ```text
-eshopbox-rate-limiter/
-├── pom.xml
-├── rate-limiter-core/
-│   ├── pom.xml
-│   └── src/
-│       ├── main/java/com/eshopbox/limiter/
-│       │   ├── RateLimiter.java
-│       │   ├── RateLimiterRegistry.java
-│       │   └── implementation/FixedWindowRateLimiter.java
-│       └── test/java/com/eshopbox/limiter/
-│           ├── RateLimiterRegistryTest.java
-│           └── implementation/FixedWindowRateLimiterTest.java
-├── rate-limiter-demo/
-│   ├── pom.xml
-│   └── src/main/
-│       ├── java/com/eshopbox/demo/
-│       │   ├── RateLimiterApplication.java
-│       │   ├── config/RateLimiterConfig.java
-│       │   ├── controller/InventorySyncController.java
-│       │   └── service/InventorySyncService.java
-│       └── resources/application.properties
-├── dashboard/
-│   ├── index.html
-│   ├── app.js
-│   └── style.css
-└── load-tests/
-    └── rate-limit-test.js
+.
+├── .github/workflows/deploy-dashboard.yml
+└── eshopbox-rate-limiter/
+    ├── pom.xml
+    ├── rate-limiter-core/
+    │   ├── pom.xml
+    │   └── src/
+    │       ├── main/java/com/eshopbox/limiter/
+    │       │   ├── RateLimiter.java
+    │       │   ├── RateLimiterRegistry.java
+    │       │   └── implementation/FixedWindowRateLimiter.java
+    │       └── test/java/com/eshopbox/limiter/
+    │           ├── RateLimiterRegistryTest.java
+    │           └── implementation/FixedWindowRateLimiterTest.java
+    ├── rate-limiter-demo/
+    │   ├── pom.xml
+    │   └── src/main/
+    │       ├── java/com/eshopbox/demo/
+    │       │   ├── RateLimiterApplication.java
+    │       │   ├── config/RateLimiterConfig.java
+    │       │   ├── controller/InventorySyncController.java
+    │       │   └── service/InventorySyncService.java
+    │       └── resources/application.properties
+    ├── dashboard/
+    │   ├── index.html
+    │   ├── app.js
+    │   └── style.css
+    └── load-tests/
+        ├── all-channels-summary.json
+        └── rate-limit-test.js
 ```
 
 ## Algorithm: fixed window
@@ -127,9 +136,10 @@ Other assumptions:
 
 ## Tests
 
-Run the core module's tests from the `eshopbox-rate-limiter` directory:
+Run the core module's tests from the repository root:
 
 ```bash
+cd eshopbox-rate-limiter
 mvn -pl rate-limiter-core clean test
 ```
 
@@ -156,13 +166,14 @@ sets a threshold that fails if any other response status is observed.
 With the demo application running on port 8080, run:
 
 ```bash
+cd eshopbox-rate-limiter
 k6 run load-tests/rate-limit-test.js
 ```
 
 You can override the URL and channel:
 
 ```bash
-BASE_URL=http://localhost:8080 CHANNEL=amazon k6 run load-tests/rate-limit-test.js
+cd eshopbox-rate-limiter && BASE_URL=http://localhost:8080 CHANNEL=amazon k6 run load-tests/rate-limit-test.js
 ```
 
 The load test is an HTTP smoke/load test; its threshold checks for unexpected
@@ -175,17 +186,6 @@ The static dashboard reads `load-tests/all-channels-summary.json` and displays
 the recorded run overview and per-channel accepted, rejected, and unexpected
 request metrics. It is a report viewer, not a live monitoring page.
 
-From the `eshopbox-rate-limiter` directory, start a local static server:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000/dashboard/>. Serving the project over HTTP is
-necessary because browsers block the dashboard's JSON fetch when the page is
-opened directly as a `file://` URL. Re-run the k6 test to update the summary
-file and refresh the dashboard to view the new results.
-
 ### GitHub Pages deployment
 
 The repository workflow at `.github/workflows/deploy-dashboard.yml` validates
@@ -196,5 +196,6 @@ the Pages site root and the summary at `load-tests/all-channels-summary.json`.
 
 To enable deployment, open the repository's **Settings → Pages** and set the
 build and deployment source to **GitHub Actions**. After the workflow
-completes, use the Pages URL shown on the workflow run. The dashboard supports
-both its local `/dashboard/` URL and the Pages site-root URL.
+completes, visit the [deployed dashboard](https://dedsec2050.github.io/rate-limiter/).
+The dashboard shows the saved k6 summary included in the repository; it updates
+when the summary file is refreshed and the Pages workflow deploys again.
